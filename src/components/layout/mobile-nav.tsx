@@ -29,9 +29,9 @@ export function MobileNav() {
                 <div className="flex flex-col gap-4">
                     <nav className="flex flex-col gap-4">
                         <div className="flex flex-col gap-2">
-                            <span className="px-4 py-2 text-lg font-heading font-medium text-foreground">
+                            <Link href="/men" className="px-4 py-2 text-lg font-heading font-medium text-foreground hover:text-primary transition-colors" onClick={close}>
                                 MEN
-                            </span>
+                            </Link>
                             <div className="flex flex-col gap-2 pl-8 text-muted-foreground">
                                 <Link href="/collections/combat-tees" className="hover:text-primary transition-colors" onClick={close}>Combat Tees</Link>
                                 <Link href="/collections/coreliner-shorts" className="hover:text-primary transition-colors" onClick={close}>CoreLiner Shorts</Link>

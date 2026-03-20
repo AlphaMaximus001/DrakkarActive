@@ -3,8 +3,12 @@
 import Link from "next/link"
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react"
 import { BrandLogo } from "@/components/brand-logo"
+import { usePathname } from "next/navigation"
 
 export function SiteFooter() {
+    const pathname = usePathname()
+    if (pathname?.startsWith("/admin")) return null
+
     return (
         <footer className="bg-secondary text-white pt-24 pb-12">
             <div className="container mx-auto px-4">
@@ -50,11 +54,11 @@ export function SiteFooter() {
                     <div>
                         <h4 className="font-heading font-bold text-lg mb-6 uppercase tracking-wider">Support</h4>
                         <ul className="space-y-3 text-sm text-gray-400">
-                            <li><Link href="#" className="hover:text-accent transition-colors">Help Center</Link></li>
+                            <li><Link href="/our-story" className="hover:text-accent transition-colors">Our Story & Help</Link></li>
                             <li><Link href="#" className="hover:text-accent transition-colors">Returns & Exchanges</Link></li>
                             <li><Link href="#" className="hover:text-accent transition-colors">Shipping Info</Link></li>
                             <li><Link href="/products/leggings-with-built-in-innerwear?sizeGuide=true" className="hover:text-accent transition-colors">Size Guide</Link></li>
-                            <li><Link href="#" className="hover:text-accent transition-colors">Contact Us</Link></li>
+                            <li><Link href="/cart" className="hover:text-accent transition-colors">Shopping Cart</Link></li>
                         </ul>
                     </div>
 

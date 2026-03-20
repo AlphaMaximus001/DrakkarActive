@@ -9,15 +9,18 @@ import { useCart } from "@/context/cart-context"
 import { Button } from "@/components/ui/button"
 import { usePathname, useRouter } from "next/navigation"
 import { WhatsAppAuthModal } from "@/components/auth/whatsapp-auth-modal"
+import { useAuth } from "@/context/auth-context"
 
 export function SiteHeader() {
     const [isScrolled, setIsScrolled] = React.useState(false)
     const [authOpen, setAuthOpen] = React.useState(false)
-    const [user, setUser] = React.useState<{ phone: string } | null>(null)
+    const { user, login, logout } = useAuth()
     const { toggleCart, items } = useCart()
     const pathname = usePathname()
     const router = useRouter()
     const isHome = pathname === "/"
+
+    if (pathname.startsWith("/admin")) return null
 
     const isDarkText = !isScrolled && !isHome
     const textColor = isDarkText ? "text-secondary" : "text-white"
@@ -29,21 +32,6 @@ export function SiteHeader() {
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
-
-    React.useEffect(() => {
-        try {
-            const stored = localStorage.getItem("drakkar-auth")
-            if (stored) setUser(JSON.parse(stored))
-        } catch {
-            // ignore parse errors
-        }
-    }, [])
-
-    const handleLogout = () => {
-        localStorage.removeItem("drakkar-auth")
-        setUser(null)
-        router.push("/")
-    }
 
     return (
         <>
@@ -76,7 +64,7 @@ export function SiteHeader() {
                                     variant="ghost"
                                     size="sm"
                                     className={`hidden sm:flex items-center gap-1.5 hover:text-[#e8596a] hover:bg-black/5 ${textColor} px-3`}
-                                    onClick={handleLogout}
+                                    onClick={logout}
                                     title="Logout"
                                 >
                                     <LogOut className="h-4 w-4" />
@@ -112,9 +100,7 @@ export function SiteHeader() {
                 open={authOpen}
                 onOpenChange={setAuthOpen}
                 onSuccess={(phone) => {
-                    const authData = { phone }
-                    localStorage.setItem("drakkar-auth", JSON.stringify(authData))
-                    setUser(authData)
+                    login(phone)
                     setAuthOpen(false)
                 }}
                 onSkip={() => {}}

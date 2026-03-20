@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { sampleProducts } from "@/lib/data"
 
 const FUNNEL_DATA = [
     { stage: "Instagram Clicks", count: 10000 },
@@ -48,12 +49,33 @@ export default function AdminPage() {
     const [otp, setOtp] = useState("")
     const [error, setError] = useState("")
     const [activeFilter, setActiveFilter] = useState("7 Days")
+    const [activeTab, setActiveTab] = useState("dashboard")
+    const [stockMap, setStockMap] = useState<Record<string, boolean>>({})
 
     useEffect(() => {
         if (typeof window !== "undefined" && localStorage.getItem("admin-authed") === "true") {
             setAuthed(true)
         }
     }, [])
+
+    useEffect(() => {
+        if (authed) {
+            fetch("/api/admin/stock").then(r => r.json()).then(setStockMap)
+        }
+    }, [authed])
+
+    const handleToggleStock = async (id: string, current: boolean) => {
+        const newValue = !current
+        setStockMap(p => ({ ...p, [id]: newValue }))
+        fetch("/api/admin/stock", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id, inStock: newValue })
+        }).catch(() => {
+            // Revert on failure
+            setStockMap(p => ({ ...p, [id]: current }))
+        })
+    }
 
     const handleSendOTP = () => {
         if (!/^[6-9]\d{9}$/.test(phone)) {
@@ -130,11 +152,18 @@ export default function AdminPage() {
 
     return (
         <main className="min-h-screen bg-gray-50 pt-16">
-            <div className="bg-secondary text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-secondary text-white px-6 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <h1 className="font-heading font-black text-xl">Drakkar Active · Admin</h1>
-                <Button variant="ghost" className="text-white hover:text-gray-300 text-sm" onClick={handleLogout}>Logout</Button>
+                <div className="flex items-center gap-4 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+                    <div className="flex bg-white/10 rounded overflow-hidden shrink-0">
+                        <button className={`px-4 py-1.5 text-sm font-bold ${activeTab === "dashboard" ? "bg-white text-secondary" : "hover:bg-white/20"}`} onClick={() => setActiveTab("dashboard")}>Dashboard</button>
+                        <button className={`px-4 py-1.5 text-sm font-bold ${activeTab === "catalogue" ? "bg-white text-secondary" : "hover:bg-white/20"}`} onClick={() => setActiveTab("catalogue")}>Catalogue</button>
+                    </div>
+                    <Button variant="ghost" className="text-white hover:text-gray-300 text-sm ml-auto shrink-0" onClick={handleLogout}>Logout</Button>
+                </div>
             </div>
 
+            {activeTab === "dashboard" ? (
             <div className="container mx-auto px-4 py-8 space-y-8">
                 {/* Date Filter */}
                 <div className="flex gap-2 flex-wrap">
@@ -246,6 +275,65 @@ export default function AdminPage() {
                     </div>
                 </div>
             </div>
+            ) : (
+                <div className="container mx-auto px-4 py-8 space-y-8">
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-2xl font-bold font-heading text-secondary">Catalogue Management</h2>
+                    </div>
+                    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+                        <div className="divide-y text-sm">
+                            {/* Header - hidden on mobile */}
+                            <div className="hidden md:grid grid-cols-12 gap-4 p-4 text-muted-foreground bg-gray-50 font-medium">
+                                <div className="col-span-6">Product</div>
+                                <div className="col-span-2 text-center">Price</div>
+                                <div className="col-span-2 text-center">Status</div>
+                                <div className="col-span-2 text-right">Action</div>
+                            </div>
+                            
+                            {/* Body */}
+                            {sampleProducts.map((product) => {
+                                const inStock = stockMap[product.id] ?? true
+                                return (
+                                    <div key={product.id} className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 hover:bg-gray-50 transition-colors items-center">
+                                        <div className="col-span-1 md:col-span-6 flex items-center gap-3">
+                                            <div className="w-16 h-16 md:w-12 md:h-12 relative rounded overflow-hidden shrink-0 bg-gray-100">
+                                                <img src={product.images[0]} alt={product.title} className="object-cover w-full h-full" />
+                                            </div>
+                                            <div>
+                                                <p className="font-medium text-secondary">{product.title}</p>
+                                                <p className="text-xs text-muted-foreground">{product.category} · {product.subCategory}</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div className="col-span-1 md:col-span-2 flex justify-between md:justify-center items-center">
+                                            <span className="md:hidden text-muted-foreground">Price:</span>
+                                            <span className="font-medium">₹{product.price.toLocaleString()}</span>
+                                        </div>
+                                        
+                                        <div className="col-span-1 md:col-span-2 flex justify-between md:justify-center items-center">
+                                            <span className="md:hidden text-muted-foreground">Status:</span>
+                                            <span className={`px-2 py-1 rounded-full text-xs font-bold ${inStock ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                                                {inStock ? "In Stock" : "Out of Stock"}
+                                            </span>
+                                        </div>
+                                        
+                                        <div className="col-span-1 md:col-span-2 flex justify-start md:justify-end mt-2 md:mt-0">
+                                            <Button 
+                                                variant={inStock ? "outline" : "default"} 
+                                                size="sm" 
+                                                onClick={() => handleToggleStock(product.id, inStock)}
+                                                className={`w-full md:w-auto ${!inStock ? "bg-red-600 hover:bg-red-700 text-white" : ""}`}
+                                            >
+                                                {inStock ? "Mark Out of Stock" : "Mark In Stock"}
+                                            </Button>
+                                        </div>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </div>
+                </div>
+            )}
         </main>
     )
 }

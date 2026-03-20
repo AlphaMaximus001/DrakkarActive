@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useCart } from "@/context/cart-context"
+import { useAuth } from "@/context/auth-context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -22,12 +23,19 @@ interface AddressForm {
 
 export default function CheckoutPage() {
     const { items, subtotal } = useCart()
+    const { user } = useAuth()
     const [authOpen, setAuthOpen] = useState(false)
     const [guestMode, setGuestMode] = useState(false)
     const [summaryOpen, setSummaryOpen] = useState(false)
     const [form, setForm] = useState<AddressForm>({
         name: "", phone: "", email: "", address: "", city: "", pincode: "", state: ""
     })
+
+    useEffect(() => {
+        if (user?.phone) {
+            setForm(prev => ({ ...prev, phone: user.phone }))
+        }
+    }, [user])
 
     const handleField = (field: keyof AddressForm) => (e: React.ChangeEvent<HTMLInputElement>) => {
         setForm(prev => ({ ...prev, [field]: e.target.value }))
@@ -65,7 +73,7 @@ export default function CheckoutPage() {
                     {/* Left: Auth + Address */}
                     <div className="flex-1 space-y-6">
                         {/* WhatsApp Login Prompt */}
-                        {!guestMode && (
+                        {!guestMode && !user && (
                             <div className="bg-[#25D366]/10 border border-[#25D366]/30 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                                 <MessageCircle className="h-8 w-8 text-[#25D366] shrink-0" />
                                 <div className="flex-1">
