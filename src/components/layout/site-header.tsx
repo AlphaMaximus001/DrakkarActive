@@ -4,17 +4,19 @@ import * as React from "react"
 import Link from "next/link"
 import { BrandLogo } from "@/components/brand-logo"
 import { MobileNav } from "@/components/layout/mobile-nav"
-import { Search, ShoppingBag, MessageCircle } from "lucide-react"
+import { Search, ShoppingBag, MessageCircle, LogOut } from "lucide-react"
 import { useCart } from "@/context/cart-context"
 import { Button } from "@/components/ui/button"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { WhatsAppAuthModal } from "@/components/auth/whatsapp-auth-modal"
 
 export function SiteHeader() {
     const [isScrolled, setIsScrolled] = React.useState(false)
     const [authOpen, setAuthOpen] = React.useState(false)
+    const [user, setUser] = React.useState<{ phone: string } | null>(null)
     const { toggleCart, items } = useCart()
     const pathname = usePathname()
+    const router = useRouter()
     const isHome = pathname === "/"
 
     const isDarkText = !isScrolled && !isHome
@@ -27,6 +29,21 @@ export function SiteHeader() {
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
+
+    React.useEffect(() => {
+        try {
+            const stored = localStorage.getItem("drakkar-auth")
+            if (stored) setUser(JSON.parse(stored))
+        } catch {
+            // ignore parse errors
+        }
+    }, [])
+
+    const handleLogout = () => {
+        localStorage.removeItem("drakkar-auth")
+        setUser(null)
+        router.push("/")
+    }
 
     return (
         <>
@@ -54,16 +71,29 @@ export function SiteHeader() {
                                 <Search className="h-5 w-5" />
                                 <span className="sr-only">Search</span>
                             </Button>
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                className={`hidden sm:flex items-center gap-1.5 hover:text-[#25D366] hover:bg-black/5 ${textColor} px-3`}
-                                onClick={() => setAuthOpen(true)}
-                                title="Login via WhatsApp"
-                            >
-                                <MessageCircle className="h-4 w-4" />
-                                <span className="text-sm font-medium">Login</span>
-                            </Button>
+                            {user ? (
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className={`hidden sm:flex items-center gap-1.5 hover:text-[#e8596a] hover:bg-black/5 ${textColor} px-3`}
+                                    onClick={handleLogout}
+                                    title="Logout"
+                                >
+                                    <LogOut className="h-4 w-4" />
+                                    <span className="text-sm font-medium">Logout</span>
+                                </Button>
+                            ) : (
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className={`hidden sm:flex items-center gap-1.5 hover:text-[#25D366] hover:bg-black/5 ${textColor} px-3`}
+                                    onClick={() => setAuthOpen(true)}
+                                    title="Login via WhatsApp"
+                                >
+                                    <MessageCircle className="h-4 w-4" />
+                                    <span className="text-sm font-medium">Login</span>
+                                </Button>
+                            )}
                             <Button variant="ghost" size="icon" className={`relative hover:text-primary hover:bg-black/5 ${textColor}`} onClick={toggleCart}>
                                 <ShoppingBag className="h-5 w-5" />
                                 {items.length > 0 && (
@@ -81,7 +111,12 @@ export function SiteHeader() {
             <WhatsAppAuthModal
                 open={authOpen}
                 onOpenChange={setAuthOpen}
-                onSuccess={(phone) => console.log("Logged in:", phone)}
+                onSuccess={(phone) => {
+                    const authData = { phone }
+                    localStorage.setItem("drakkar-auth", JSON.stringify(authData))
+                    setUser(authData)
+                    setAuthOpen(false)
+                }}
                 onSkip={() => {}}
             />
         </>

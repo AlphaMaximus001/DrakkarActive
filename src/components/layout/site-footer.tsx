@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react"
 import { BrandLogo } from "@/components/brand-logo"
@@ -37,10 +39,10 @@ export function SiteFooter() {
                     <div>
                         <h4 className="font-heading font-bold text-lg mb-6 uppercase tracking-wider">Shop</h4>
                         <ul className="space-y-3 text-sm text-gray-400">
-                            <li><Link href="/collections/men" className="hover:text-accent transition-colors">Men</Link></li>
-                            <li><Link href="/collections/women" className="hover:text-accent transition-colors">Women</Link></li>
+                            <li><Link href="/men" className="hover:text-accent transition-colors">Men</Link></li>
+                            <li><Link href="/women" className="hover:text-accent transition-colors">Women</Link></li>
                             <li><Link href="/collections/accessories" className="hover:text-accent transition-colors">Accessories</Link></li>
-                            <li><Link href="/new-arrivals" className="hover:text-accent transition-colors">New Arrivals</Link></li>
+                            <li><Link href="/collections/new-arrivals" className="hover:text-accent transition-colors">New Arrivals</Link></li>
                         </ul>
                     </div>
 
@@ -51,7 +53,7 @@ export function SiteFooter() {
                             <li><Link href="#" className="hover:text-accent transition-colors">Help Center</Link></li>
                             <li><Link href="#" className="hover:text-accent transition-colors">Returns & Exchanges</Link></li>
                             <li><Link href="#" className="hover:text-accent transition-colors">Shipping Info</Link></li>
-                            <li><Link href="#" className="hover:text-accent transition-colors">Size Guide</Link></li>
+                            <li><Link href="/products/leggings-with-built-in-innerwear?sizeGuide=true" className="hover:text-accent transition-colors">Size Guide</Link></li>
                             <li><Link href="#" className="hover:text-accent transition-colors">Contact Us</Link></li>
                         </ul>
                     </div>
@@ -62,7 +64,7 @@ export function SiteFooter() {
                         <p className="text-sm text-gray-400 mb-4">
                             Join the shield wall. Sign up for exclusive drops and fitness tips.
                         </p>
-                        <form className="flex gap-2">
+                        <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
                             <input
                                 type="email"
                                 placeholder="Enter your email"

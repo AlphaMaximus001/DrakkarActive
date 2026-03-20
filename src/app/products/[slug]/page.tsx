@@ -3,6 +3,13 @@ import { ProductGallery } from "@/components/product/product-gallery"
 import { ProductInfo } from "@/components/product/product-info"
 import Link from "next/link"
 import { getProductBySlug } from "@/lib/data"
+import { ProblemSection } from "@/components/home/problem-section"
+import { SolutionSection } from "@/components/home/solution-section"
+import { BenefitsSection } from "@/components/home/benefits-section"
+import { HowItWorksSection } from "@/components/home/how-it-works-section"
+import { FAQSection } from "@/components/home/faq-section"
+import { SocialProofSection } from "@/components/home/social-proof-section"
+import { FinalCTASection } from "@/components/home/final-cta-section"
 
 interface ProductPageProps {
     params: Promise<{
@@ -71,6 +78,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     </div>
                 </div>
             </main>
+
+            {slug === "leggings-with-built-in-innerwear" && (
+                <>
+                    <ProblemSection />
+                    <SolutionSection />
+                    <BenefitsSection />
+                    <HowItWorksSection />
+                    <FAQSection />
+                    <SocialProofSection />
+                    <FinalCTASection />
+                </>
+            )}
         </div>
     )
 }
