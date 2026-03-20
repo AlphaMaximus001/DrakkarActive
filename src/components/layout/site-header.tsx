@@ -36,7 +36,7 @@ export function SiteHeader() {
                         <div className="flex items-center gap-4">
                             <MobileNav />
                             <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-                                <Link href="/products/leggings-with-built-in-innerwear" className="hover:text-[#e8596a] transition-colors">
+                                <Link href="/women" className="hover:text-[#e8596a] transition-colors">
                                     Women
                                 </Link>
                                 <Link href="/men" className="hover:text-[#e8596a] transition-colors">
@@ -56,13 +56,13 @@ export function SiteHeader() {
                             </Button>
                             <Button
                                 variant="ghost"
-                                size="icon"
-                                className={`hover:text-[#25D366] hover:bg-black/5 ${textColor}`}
+                                size="sm"
+                                className={`hidden sm:flex items-center gap-1.5 hover:text-[#25D366] hover:bg-black/5 ${textColor} px-3`}
                                 onClick={() => setAuthOpen(true)}
                                 title="Login via WhatsApp"
                             >
-                                <MessageCircle className="h-5 w-5" />
-                                <span className="sr-only">WhatsApp Login</span>
+                                <MessageCircle className="h-4 w-4" />
+                                <span className="text-sm font-medium">Login</span>
                             </Button>
                             <Button variant="ghost" size="icon" className={`relative hover:text-primary hover:bg-black/5 ${textColor}`} onClick={toggleCart}>
                                 <ShoppingBag className="h-5 w-5" />

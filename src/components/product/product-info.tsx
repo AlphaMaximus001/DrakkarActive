@@ -13,6 +13,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { useCart } from "@/context/cart-context"
 import { SizeChartModal } from "@/components/product/size-chart-modal"
+import { useSearchParams } from "next/navigation"
 
 interface ProductInfoProps {
     product: {
@@ -39,6 +40,13 @@ export function ProductInfo({ product }: ProductInfoProps) {
     const [showSizeChart, setShowSizeChart] = React.useState(false)
     const { addItem } = useCart()
     const { toggleCart } = useCart()
+    const searchParams = useSearchParams()
+
+    React.useEffect(() => {
+        if (searchParams.get("sizeGuide") === "true") {
+            setShowSizeChart(true)
+        }
+    }, [searchParams])
 
     const handleAddToCart = () => {
         if (!selectedSize) {

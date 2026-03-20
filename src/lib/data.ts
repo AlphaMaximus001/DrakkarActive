@@ -117,6 +117,98 @@ export const sampleProducts: Product[] = [
         material: "100% Polyester",
         shipping: "Free shipping > ₹2000",
         images: ["https://images.unsplash.com/photo-1516726817505-f5ed8251b4a8?q=80&w=1000&auto=format&fit=crop"]
+    },
+    {
+        id: "prod_3",
+        slug: "womens-sports-bra",
+        title: "Drakkar High-Impact Sports Bra",
+        price: 1499,
+        mrp: 1999,
+        category: "Women",
+        subCategory: "Sports Bra",
+        badge: "New Arrival",
+        rating: 4.7,
+        reviewCount: 312,
+        colors: [
+            { name: "Midnight Black", value: "#000000", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1000&auto=format&fit=crop" },
+            { name: "Blush Pink", value: "#f9a8d4", image: "https://images.unsplash.com/photo-1518310383802-640c2de311b6?q=80&w=1000&auto=format&fit=crop" },
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        description: "Maximum support meets minimal distraction. The Drakkar High-Impact Sports Bra is engineered for the most intense workouts with encapsulation support and moisture-wicking fabric.",
+        details: [
+            "High-impact support",
+            "Encapsulation + compression design",
+            "Removable pads",
+            "Moisture-wicking fabric",
+            "Wide comfort straps",
+            "Anti-microbial treatment",
+        ],
+        material: "80% Nylon, 20% Spandex",
+        shipping: "Free standard shipping on all orders. Returns accepted within 30 days.",
+        images: [
+            "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1000&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1518310383802-640c2de311b6?q=80&w=1000&auto=format&fit=crop",
+        ]
+    },
+    {
+        id: "prod_4",
+        slug: "womens-performance-shorts",
+        title: "Drakkar Performance Shorts",
+        price: 1199,
+        mrp: 1599,
+        category: "Women",
+        subCategory: "Shorts",
+        rating: 4.5,
+        reviewCount: 198,
+        colors: [
+            { name: "Midnight Black", value: "#000000", image: "https://images.unsplash.com/photo-1548586196-aa5803b77379?q=80&w=1000&auto=format&fit=crop" },
+            { name: "Deep Navy", value: "#1a237e", image: "https://images.unsplash.com/photo-1591243315780-978fd00ff9db?q=80&w=1000&auto=format&fit=crop" },
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        description: "Lightweight performance shorts built for speed and agility. Featuring a built-in liner and secure waistband.",
+        details: [
+            "Built-in liner",
+            "Secure zip pocket",
+            "4-way stretch",
+            "Moisture-wicking",
+            "Reflective details",
+        ],
+        material: "88% Polyester, 12% Spandex",
+        shipping: "Free standard shipping on all orders. Returns accepted within 30 days.",
+        images: [
+            "https://images.unsplash.com/photo-1548586196-aa5803b77379?q=80&w=1000&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591243315780-978fd00ff9db?q=80&w=1000&auto=format&fit=crop",
+        ]
+    },
+    {
+        id: "prod_5",
+        slug: "womens-training-tank",
+        title: "Drakkar Seamless Training Tank",
+        price: 999,
+        mrp: 1399,
+        category: "Women",
+        subCategory: "Training",
+        rating: 4.6,
+        reviewCount: 156,
+        colors: [
+            { name: "Sage Green", value: "#84a98c", image: "https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?q=80&w=1000&auto=format&fit=crop" },
+            { name: "Midnight Black", value: "#000000", image: "https://images.unsplash.com/photo-1601925228075-1f8e0c5cd0a0?q=80&w=1000&auto=format&fit=crop" },
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        description: "Seamlessly crafted for maximum comfort and range of motion. The perfect top for yoga, pilates, or any studio workout.",
+        details: [
+            "Seamless knit construction",
+            "Built-in shelf bra",
+            "Moisture-wicking",
+            "4-way stretch",
+            "Cropped fit",
+        ],
+        material: "75% Nylon, 25% Spandex",
+        shipping: "Free standard shipping on all orders. Returns accepted within 30 days.",
+        images: [
+            "https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?q=80&w=1000&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1601925228075-1f8e0c5cd0a0?q=80&w=1000&auto=format&fit=crop",
+        ]
     }
 ]
 
