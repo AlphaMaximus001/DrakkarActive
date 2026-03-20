@@ -16,7 +16,7 @@ export function FinalCTASection() {
                         <Link href="/products/leggings-with-built-in-innerwear">Buy Now — ₹2,499</Link>
                     </Button>
                     <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#e8596a] font-bold px-10 py-6 text-lg rounded-none bg-transparent">
-                        <a href="#size-guide">See Size Guide</a>
+                        <Link href="/products/leggings-with-built-in-innerwear?sizeGuide=true">See Size Guide</Link>
                     </Button>
                 </div>
             </div>
