@@ -1,24 +1,25 @@
-import { SiteHeader } from "@/components/layout/site-header"
 import { HeroSection } from "@/components/home/hero-section"
-import { SplitScrollSection } from "@/components/home/split-scroll-section"
-import { FeaturedCategories } from "@/components/home/featured-categories"
-import { NewArrivalsSection } from "@/components/home/new-arrivals-section"
-import { GenderSplitSection } from "@/components/home/gender-split-section"
-
-
+import { ProblemSection } from "@/components/home/problem-section"
+import { SolutionSection } from "@/components/home/solution-section"
+import { BenefitsSection } from "@/components/home/benefits-section"
+import { HowItWorksSection } from "@/components/home/how-it-works-section"
+import { SocialProofSection } from "@/components/home/social-proof-section"
+import { FAQSection } from "@/components/home/faq-section"
+import { SecondaryProductsSection } from "@/components/home/secondary-products-section"
+import { FinalCTASection } from "@/components/home/final-cta-section"
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen font-body bg-background text-foreground">
-      {/* <SiteHeader /> */}
-
-      <main className="flex-grow">
-        <HeroSection />
-        <SplitScrollSection />
-        <FeaturedCategories />
-        <GenderSplitSection />
-        <NewArrivalsSection />
-      </main>
-    </div>
-  );
+    <main>
+      <HeroSection />
+      <ProblemSection />
+      <SolutionSection />
+      <BenefitsSection />
+      <HowItWorksSection />
+      <SocialProofSection />
+      <FAQSection />
+      <SecondaryProductsSection />
+      <FinalCTASection />
+    </main>
+  )
 }
