@@ -31,6 +31,7 @@ interface ProductInfoProps {
         badge?: string
         rating?: number
         reviewCount?: number
+        inStock?: boolean
     }
 }
 
@@ -170,17 +171,25 @@ export function ProductInfo({ product }: ProductInfoProps) {
                     ))}
                 </div>
                 {selectedSize && (
-                    <p className="text-xs text-green-700 flex items-center font-medium">
-                        <span className="mr-1">✓</span> In stock
+                    <p className={`text-xs flex items-center font-medium ${product.inStock !== false ? "text-green-700" : "text-red-600"}`}>
+                        {product.inStock !== false ? (
+                            <><span className="mr-1">✓</span> In stock</>
+                        ) : (
+                            <><span className="mr-1">✕</span> Out of stock</>
+                        )}
                     </p>
                 )}
             </div>
 
             {/* Actions */}
             <div className="flex gap-4 pt-4">
-                <Button onClick={handleAddToCart} className="flex-1 h-12 bg-black hover:bg-black/90 text-white font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2 rounded-none">
-                    <span>Add to Bag</span>
-                    <ArrowLeft className="h-4 w-4 rotate-180" />
+                <Button 
+                    onClick={handleAddToCart} 
+                    disabled={product.inStock === false}
+                    className="flex-1 h-12 bg-black hover:bg-black/90 disabled:bg-gray-400 disabled:opacity-100 text-white font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2 rounded-none"
+                >
+                    <span>{product.inStock !== false ? "Add to Bag" : "Out of Stock"}</span>
+                    {product.inStock !== false && <ArrowLeft className="h-4 w-4 rotate-180" />}
                 </Button>
                 <Button variant="outline" className="h-12 w-12 border-black hover:bg-gray-100 p-0 rounded-none">
                     <Heart className="h-5 w-5" />

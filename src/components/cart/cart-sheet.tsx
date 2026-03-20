@@ -12,10 +12,11 @@ import { Progress } from "@/components/ui/progress"
 import { useCart } from "@/context/cart-context"
 import { CartItem } from "./cart-item"
 import { ShoppingBag } from "lucide-react"
-import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 export function CartSheet() {
     const { isOpen, toggleCart, items, subtotal } = useCart()
+    const router = useRouter()
     const freeShippingThreshold = 5000
     const progress = Math.min((subtotal / freeShippingThreshold) * 100, 100)
 
@@ -69,8 +70,12 @@ export function CartSheet() {
                             <p className="text-xs text-muted-foreground text-center">
                                 Shipping & taxes calculated at checkout.
                             </p>
-                            <Button asChild className="w-full h-12 text-lg font-bold tracking-wider" size="lg">
-                                <Link href="/checkout">CHECKOUT</Link>
+                            <Button
+                                className="w-full h-12 text-lg font-bold tracking-wider"
+                                size="lg"
+                                onClick={() => { toggleCart(); router.push("/checkout"); }}
+                            >
+                                CHECKOUT
                             </Button>
                         </div>
                     </SheetFooter>

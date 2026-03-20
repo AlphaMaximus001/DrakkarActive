@@ -3,6 +3,14 @@ import { ProductGallery } from "@/components/product/product-gallery"
 import { ProductInfo } from "@/components/product/product-info"
 import Link from "next/link"
 import { getProductBySlug } from "@/lib/data"
+import { getStock } from "@/lib/stock-store"
+import { ProblemSection } from "@/components/home/problem-section"
+import { SolutionSection } from "@/components/home/solution-section"
+import { BenefitsSection } from "@/components/home/benefits-section"
+import { HowItWorksSection } from "@/components/home/how-it-works-section"
+import { FAQSection } from "@/components/home/faq-section"
+import { SocialProofSection } from "@/components/home/social-proof-section"
+import { FinalCTASection } from "@/components/home/final-cta-section"
 
 interface ProductPageProps {
     params: Promise<{
@@ -12,7 +20,9 @@ interface ProductPageProps {
 
 export default async function ProductPage({ params }: ProductPageProps) {
     const { slug } = await params
-    const product = getProductBySlug(slug)
+    const baseProduct = getProductBySlug(slug)
+    const stock = getStock()
+    const product = baseProduct ? { ...baseProduct, inStock: stock[baseProduct.id] ?? true } : undefined
 
     if (!product) {
         return (
@@ -42,7 +52,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
                         <ProductInfo product={product} />
                     </div>
                 </div>
+            </main>
 
+            {slug === "leggings-with-built-in-innerwear" && (
+                <>
+                    <ProblemSection />
+                    <SolutionSection />
+                    <BenefitsSection />
+                    <HowItWorksSection />
+                    <FAQSection />
+                    <SocialProofSection />
+                    <FinalCTASection />
+                </>
+            )}
+
+            <main className="container mx-auto px-4 md:px-8 pt-16 pb-24">
                 {/* You May Also Like */}
                 <div className="mt-20 mb-12">
                     <h2 className="text-2xl font-heading font-bold uppercase mb-8">You may also like</h2>

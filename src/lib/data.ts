@@ -18,6 +18,7 @@ export interface Product {
     material: string
     shipping: string
     images: string[]
+    inStock?: boolean
 }
 
 export const sampleProducts: Product[] = [
