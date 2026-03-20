@@ -33,11 +33,14 @@ export function MobileNav() {
                         </div>
 
                         <div className="flex flex-col gap-2">
-                            <span className="px-4 py-2 text-lg font-heading font-medium text-foreground">
+                            <Link href="/women" className="px-4 py-2 text-lg font-heading font-medium text-foreground hover:text-[#e8596a] transition-colors">
                                 WOMEN
-                            </span>
+                            </Link>
                             <div className="flex flex-col gap-2 pl-8 text-muted-foreground">
-                                <Link href="/collections/dri-fit-tshirts" className="hover:text-primary transition-colors">DRI - FIT TSHIRTS</Link>
+                                <Link href="/products/leggings-with-built-in-innerwear" className="hover:text-primary transition-colors">Leggings with Built-in Innerwear</Link>
+                                <Link href="/products/womens-sports-bra" className="hover:text-primary transition-colors">Sports Bra</Link>
+                                <Link href="/products/womens-performance-shorts" className="hover:text-primary transition-colors">Performance Shorts</Link>
+                                <Link href="/products/womens-training-tank" className="hover:text-primary transition-colors">Training Tank</Link>
                             </div>
                         </div>
                     </nav>
