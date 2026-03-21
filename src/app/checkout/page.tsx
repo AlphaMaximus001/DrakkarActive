@@ -56,7 +56,7 @@ export default function CheckoutPage() {
             <main className="min-h-screen pt-24 pb-16">
                 <div className="container mx-auto px-4 max-w-2xl text-center py-20">
                     <h1 className="text-3xl font-heading font-black text-secondary mb-4">Your cart is empty</h1>
-                    <Button asChild className="bg-[#e8596a] hover:bg-[#d44a5a] text-white rounded-none px-8">
+                    <Button asChild className="bg-primary hover:bg-primary/90 text-white rounded-none px-8">
                         <Link href="/products/leggings-with-built-in-innerwear">Shop Now</Link>
                     </Button>
                 </div>
@@ -131,7 +131,7 @@ export default function CheckoutPage() {
                             <h2 className="font-heading font-bold text-secondary text-lg">Payment</h2>
                             <p className="text-sm text-muted-foreground">Secure payment powered by Razorpay</p>
                             <Button
-                                className="w-full bg-[#e8596a] hover:bg-[#d44a5a] text-white font-bold rounded-none py-6 text-lg"
+                                className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-none py-6 text-lg"
                                 onClick={handlePayment}
                             >
                                 Pay ₹{subtotal.toLocaleString()} via Razorpay
@@ -176,7 +176,7 @@ export default function CheckoutPage() {
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-muted-foreground">Shipping</span>
-                                            <span className="text-green-600">Free</span>
+                                            <span className="text-primary">Free</span>
                                         </div>
                                         <div className="flex justify-between font-bold text-base border-t pt-2">
                                             <span>Total</span>

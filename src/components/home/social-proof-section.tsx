@@ -28,7 +28,7 @@ function Stars({ count }: { count: number }) {
     return (
         <div className="flex gap-0.5">
             {Array.from({ length: count }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                <Star key={i} className="h-4 w-4 fill-accent text-accent" />
             ))}
         </div>
     )
@@ -39,7 +39,7 @@ export function SocialProofSection() {
         <section className="py-20 bg-gray-50">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <p className="text-[#e8596a] font-semibold tracking-widest uppercase text-sm mb-3">Real Women. Real Results.</p>
+                    <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-3">Real Women. Real Results.</p>
                     <h2 className="text-3xl md:text-4xl font-heading font-black text-secondary mb-2">
                         Join 1,000+ Women Who&apos;ve Made the Switch
                     </h2>
@@ -55,7 +55,7 @@ export function SocialProofSection() {
                             <Stars count={rating} />
                             <p className="text-sm text-gray-700 mt-3 mb-5 leading-relaxed">&quot;{text}&quot;</p>
                             <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-full bg-[#e8596a] flex items-center justify-center text-white font-bold text-xs">
+                                <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xs">
                                     {avatar}
                                 </div>
                                 <div>

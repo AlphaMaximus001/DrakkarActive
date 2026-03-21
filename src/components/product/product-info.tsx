@@ -171,7 +171,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
                     ))}
                 </div>
                 {selectedSize && (
-                    <p className={`text-xs flex items-center font-medium ${product.inStock !== false ? "text-green-700" : "text-red-600"}`}>
+                    <p className={`text-xs flex items-center font-medium ${product.inStock !== false ? "text-primary" : "text-destructive"}`}>
                         {product.inStock !== false ? (
                             <><span className="mr-1">✓</span> In stock</>
                         ) : (

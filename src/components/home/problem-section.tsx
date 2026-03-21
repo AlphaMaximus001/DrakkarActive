@@ -66,8 +66,8 @@ function ProblemCard({ icon: Icon, title, description, index }: {
                 visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
-            <div className="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center mb-4">
-                <Icon className="h-6 w-6 text-[#e8596a]" />
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                <Icon className="h-6 w-6 text-primary" />
             </div>
             <h3 className="font-heading font-bold text-secondary text-base mb-2">{title}</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
@@ -80,7 +80,7 @@ export function ProblemSection() {
         <section id="story" className="py-20 bg-gray-50">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <p className="text-[#e8596a] font-semibold tracking-widest uppercase text-sm mb-3">Sound Familiar?</p>
+                    <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-3">Sound Familiar?</p>
                     <h2 className="text-3xl md:text-4xl font-heading font-black text-secondary mb-4">
                         We know. You've been dealing with this forever.
                     </h2>

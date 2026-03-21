@@ -117,7 +117,7 @@ export default function AdminPage() {
                                     onChange={e => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                                 />
                             </div>
-                            {error && <p className="text-sm text-red-500">{error}</p>}
+                            {error && <p className="text-sm text-destructive">{error}</p>}
                             <Button className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold" onClick={handleSendOTP}>
                                 Send OTP
                             </Button>
@@ -134,7 +134,7 @@ export default function AdminPage() {
                                     className="text-center tracking-widest text-xl"
                                 />
                             </div>
-                            {error && <p className="text-sm text-red-500">{error}</p>}
+                            {error && <p className="text-sm text-destructive">{error}</p>}
                             <Button className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold" onClick={handleVerifyOTP}>
                                 Verify OTP
                             </Button>
@@ -196,7 +196,7 @@ export default function AdminPage() {
                     <div className="space-y-3">
                         {FUNNEL_DATA.map(({ stage, count }, i) => {
                             const width = Math.round((count / maxFunnel) * 100)
-                            const colors = ["bg-primary", "bg-primary/90", "bg-primary/80", "bg-primary/70", "bg-[#e8596a]/80", "bg-[#e8596a]/90", "bg-[#e8596a]"]
+                            const colors = ["bg-primary", "bg-primary/90", "bg-primary/80", "bg-primary/70", "bg-accent/80", "bg-accent/90", "bg-accent"]
                             return (
                                 <div key={stage}>
                                     <div className="flex justify-between text-sm mb-1">
@@ -234,7 +234,7 @@ export default function AdminPage() {
                                     <tr key={source}>
                                         <td className="py-3 font-medium text-secondary">{source}</td>
                                         <td className="py-3 text-right">{visits.toLocaleString()}</td>
-                                        <td className="py-3 text-right text-green-600 font-bold">{conversion}</td>
+                                        <td className="py-3 text-right text-primary font-bold">{conversion}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -262,7 +262,7 @@ export default function AdminPage() {
                                             <td className="py-2 text-right">₹{amount.toLocaleString()}</td>
                                             <td className="py-2 text-right">
                                                 <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                                                    status === "Paid" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
+                                                    status === "Paid" ? "bg-primary/10 text-primary" : "bg-accent/20 text-secondary"
                                                 }`}>
                                                     {status}
                                                 </span>
@@ -322,7 +322,7 @@ export default function AdminPage() {
                                                 variant={inStock ? "outline" : "default"} 
                                                 size="sm" 
                                                 onClick={() => handleToggleStock(product.id, inStock)}
-                                                className={`w-full md:w-auto ${!inStock ? "bg-red-600 hover:bg-red-700 text-white" : ""}`}
+                                                className={`w-full md:w-auto ${!inStock ? "bg-destructive hover:bg-destructive/90 text-white" : ""}`}
                                             >
                                                 {inStock ? "Mark Out of Stock" : "Mark In Stock"}
                                             </Button>

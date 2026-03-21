@@ -18,7 +18,7 @@ export default function CartPage() {
                 <div className="container mx-auto px-4 max-w-2xl text-center py-20">
                     <h1 className="text-3xl font-heading font-black text-secondary mb-4">Your Cart is Empty</h1>
                     <p className="text-muted-foreground mb-8">Looks like you haven&apos;t added anything yet.</p>
-                    <Button asChild className="bg-[#e8596a] hover:bg-[#d44a5a] text-white rounded-none px-8">
+                    <Button asChild className="bg-primary hover:bg-primary/90 text-white rounded-none px-8">
                         <Link href="/products/leggings-with-built-in-innerwear">Shop Now</Link>
                     </Button>
                 </div>
@@ -49,7 +49,7 @@ export default function CartPage() {
                                 <div className="flex flex-col items-end justify-between">
                                     <button
                                         onClick={() => removeItem(item.id, item.color, item.size)}
-                                        className="text-muted-foreground hover:text-red-500 transition-colors"
+                                        className="text-muted-foreground hover:text-destructive transition-colors"
                                     >
                                         <Trash2 className="h-4 w-4" />
                                     </button>
@@ -100,14 +100,14 @@ export default function CartPage() {
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">Shipping</span>
-                                    <span className="text-green-600 font-medium">Free</span>
+                                    <span className="text-primary font-medium">Free</span>
                                 </div>
                                 <div className="border-t pt-2 flex justify-between font-bold text-base">
                                     <span>Total</span>
                                     <span>₹{subtotal.toLocaleString()}</span>
                                 </div>
                             </div>
-                            <Button asChild className="w-full bg-[#e8596a] hover:bg-[#d44a5a] text-white font-bold rounded-none py-5">
+                            <Button asChild className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-none py-5">
                                 <Link href="/checkout">Proceed to Checkout →</Link>
                             </Button>
                             <Button asChild variant="ghost" className="w-full text-muted-foreground">
