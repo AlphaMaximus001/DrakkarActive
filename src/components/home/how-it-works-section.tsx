@@ -26,7 +26,7 @@ export function HowItWorksSection() {
         <section className="py-20 bg-secondary">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <p className="text-[#e8596a] font-semibold tracking-widest uppercase text-sm mb-3">Simple as 1-2-3</p>
+                    <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-3">Simple as 1-2-3</p>
                     <h2 className="text-3xl md:text-4xl font-heading font-black text-white">
                         How It Works
                     </h2>
@@ -37,13 +37,13 @@ export function HowItWorksSection() {
                             {i < steps.length - 1 && (
                                 <div className="hidden md:block absolute right-0 top-1/3 w-px h-16 bg-white/20" />
                             )}
-                            <div className="w-16 h-16 rounded-full border-2 border-[#e8596a] flex items-center justify-center mb-4">
-                                <span className="font-heading font-black text-[#e8596a] text-xl">{step}</span>
+                            <div className="w-16 h-16 rounded-full border-2 border-primary flex items-center justify-center mb-4">
+                                <span className="font-heading font-black text-primary text-xl">{step}</span>
                             </div>
                             <h3 className="font-heading font-bold text-white text-lg mb-2">{title}</h3>
                             <p className="text-sm text-gray-400 leading-relaxed mb-3">{description}</p>
                             {cta && (
-                                <Link href={cta.href} className="text-[#e8596a] text-sm font-semibold hover:underline">
+                                <Link href={cta.href} className="text-primary text-sm font-semibold hover:underline">
                                     {cta.label} →
                                 </Link>
                             )}

@@ -8,12 +8,8 @@ import Link from "next/link"
 export function GenderSplitSection() {
     const [hovered, setHovered] = useState<"men" | "women" | null>(null)
 
-    // Defaut: Women 60% (since women is mostly targeted right now), Men 40%
-    // On Hover: 80% / 20% split
     const getWidths = () => {
-        if (hovered === "men") return { men: "w-[80%]", women: "w-[20%]" }
-        if (hovered === "women") return { men: "w-[20%]", women: "w-[80%]" }
-        return { men: "w-[40%]", women: "w-[60%]" }
+        return { men: "w-1/2", women: "w-1/2" }
     }
 
     const { men, women } = getWidths()
@@ -72,14 +68,14 @@ export function GenderSplitSection() {
                 {/* Gym brand gradient overlay */}
                 <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20 transition-opacity duration-500 ${hovered === "women" ? 'opacity-80' : 'opacity-100'}`} />
                 <div className="absolute inset-x-0 bottom-0 p-8 md:p-12 mb-8 flex flex-col items-center md:items-end text-right transition-transform duration-500 transform">
-                    <h2 className={`font-heading font-black uppercase text-white tracking-tighter transition-all duration-500 text-center md:text-right ${hovered === "women" ? 'text-6xl md:text-8xl' : 'text-5xl md:text-6xl text-[#e8596a]'}`}>
+                    <h2 className={`font-heading font-black uppercase text-white tracking-tighter transition-all duration-500 text-center md:text-right ${hovered === "women" ? 'text-6xl md:text-8xl' : 'text-5xl md:text-6xl text-primary'}`}>
                         Women
                     </h2>
                     <p className={`text-gray-300 mb-6 max-w-sm mt-4 font-medium overflow-hidden transition-all duration-500 text-center md:text-right ${hovered === "women" ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
                         Pioneering built-in innerwear. Zero layers, zero distractions.
                     </p>
                     <div className={`transition-all duration-700 ${hovered === "women" ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 md:opacity-100 md:translate-y-0'}`}>
-                        <Button asChild size="lg" className="h-14 px-8 bg-[#e8596a] text-white hover:bg-[#d44a5a] font-bold uppercase tracking-widest rounded-none mt-2 shadow-[0_0_20px_rgba(232,89,106,0.3)]">
+                        <Button asChild size="lg" className="h-14 px-8 bg-primary text-white hover:bg-primary/80 font-bold uppercase tracking-widest rounded-none mt-2 shadow-[0_0_20px_rgba(68,165,189,0.3)]">
                             <Link href="/women">Shop Women</Link>
                         </Button>
                     </div>

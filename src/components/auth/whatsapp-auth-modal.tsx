@@ -169,7 +169,7 @@ export function WhatsAppAuthModal({ open, onOpenChange, onSuccess, onSkip }: Wha
                             </Button>
                             <div className="flex items-center justify-between text-sm">
                                 <button
-                                    className="text-[#e8596a] hover:underline disabled:opacity-50 disabled:no-underline"
+                                    className="text-primary hover:underline disabled:opacity-50 disabled:no-underline"
                                     disabled={resendTimer > 0}
                                     onClick={handleSendOTP}
                                 >

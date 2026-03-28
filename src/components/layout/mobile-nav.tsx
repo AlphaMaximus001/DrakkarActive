@@ -39,7 +39,7 @@ export function MobileNav() {
                         </div>
 
                         <div className="flex flex-col gap-2">
-                            <Link href="/women" className="px-4 py-2 text-lg font-heading font-medium text-foreground hover:text-[#e8596a] transition-colors" onClick={close}>
+                            <Link href="/women" className="px-4 py-2 text-lg font-heading font-medium text-foreground hover:text-primary transition-colors" onClick={close}>
                                 WOMEN
                             </Link>
                             <div className="flex flex-col gap-2 pl-8 text-muted-foreground">

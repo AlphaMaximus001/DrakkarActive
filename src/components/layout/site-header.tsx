@@ -41,10 +41,10 @@ export function SiteHeader() {
                         <div className="flex items-center gap-4">
                             <MobileNav />
                             <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-                                <Link href="/women" className="hover:text-[#e8596a] transition-colors">
+                                <Link href="/women" className="hover:text-primary transition-colors">
                                     Women
                                 </Link>
-                                <Link href="/men" className="hover:text-[#e8596a] transition-colors">
+                                <Link href="/men" className="hover:text-primary transition-colors">
                                     Men
                                 </Link>
                             </nav>
@@ -63,7 +63,7 @@ export function SiteHeader() {
                                 <Button
                                     variant="ghost"
                                     size="sm"
-                                    className={`hidden sm:flex items-center gap-1.5 hover:text-[#e8596a] hover:bg-black/5 ${textColor} px-3`}
+                                    className={`hidden sm:flex items-center gap-1.5 hover:text-primary hover:bg-black/5 ${textColor} px-3`}
                                     onClick={logout}
                                     title="Logout"
                                 >
@@ -85,7 +85,7 @@ export function SiteHeader() {
                             <Button variant="ghost" size="icon" className={`relative hover:text-primary hover:bg-black/5 ${textColor}`} onClick={toggleCart}>
                                 <ShoppingBag className="h-5 w-5" />
                                 {items.length > 0 && (
-                                    <span className="absolute -top-1 -right-1 bg-[#e8596a] text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
+                                    <span className="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
                                         {items.length}
                                     </span>
                                 )}

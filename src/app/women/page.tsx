@@ -24,7 +24,7 @@ export default function WomenPage() {
                 {/* Hero Product — Featured */}
                 {heroProduct && (
                 <div className="mb-14">
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#e8596a] mb-4">
+                    <p className="text-xs font-bold uppercase tracking-widest text-primary mb-4">
                         ★ Hero Product
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-0 rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
@@ -37,14 +37,14 @@ export default function WomenPage() {
                                 priority
                             />
                             {heroProduct.badge && (
-                                <span className="absolute top-4 left-4 bg-[#e8596a] text-white text-xs font-bold px-3 py-1 rounded">
+                                <span className="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded">
                                     {heroProduct.badge}
                                 </span>
                             )}
                         </div>
                         <div className="bg-secondary text-white p-8 md:p-12 flex flex-col justify-center gap-6">
                             <div>
-                                <p className="text-[#e8596a] text-xs font-bold uppercase tracking-widest mb-2">
+                                <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">
                                     {heroProduct.subCategory}
                                 </p>
                                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-heading font-black uppercase leading-tight mb-3">
@@ -75,7 +75,7 @@ export default function WomenPage() {
                             <div className="flex flex-col sm:flex-row gap-3">
                                 <Button
                                     asChild
-                                    className="bg-[#e8596a] hover:bg-[#d44a5a] text-white font-bold rounded-none px-8 py-5"
+                                    className="bg-primary hover:bg-primary/80 text-white font-bold rounded-none px-8 py-5"
                                 >
                                     <Link href={`/products/${heroProduct.slug}`}>
                                         Shop Now — ₹{heroProduct.price.toLocaleString()}

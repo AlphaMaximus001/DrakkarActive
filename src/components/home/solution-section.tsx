@@ -16,7 +16,7 @@ export function SolutionSection() {
         <section className="py-20 bg-secondary text-white overflow-hidden">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <p className="text-[#e8596a] font-semibold tracking-widest uppercase text-sm mb-3">The Solution</p>
+                    <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-3">The Solution</p>
                     <h2 className="text-3xl md:text-4xl font-heading font-black mb-4">
                         What if your leggings already had everything?
                     </h2>
@@ -36,8 +36,8 @@ export function SolutionSection() {
                     <div className="w-full lg:w-1/2 space-y-5">
                         {features.map(({ icon: Icon, label, description }) => (
                             <div key={label} className="flex items-start gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#e8596a]/20 flex items-center justify-center shrink-0">
-                                    <Icon className="h-5 w-5 text-[#e8596a]" />
+                                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                                    <Icon className="h-5 w-5 text-primary" />
                                 </div>
                                 <div>
                                     <p className="font-bold text-white">{label}</p>
@@ -46,7 +46,7 @@ export function SolutionSection() {
                             </div>
                         ))}
                         <div className="pt-4">
-                            <Button asChild className="bg-[#e8596a] hover:bg-[#d44a5a] text-white rounded-none px-8 py-5 text-base font-bold">
+                            <Button asChild className="bg-primary hover:bg-primary/80 text-white rounded-none px-8 py-5 text-base font-bold">
                                 <Link href="/products/leggings-with-built-in-innerwear">See Full Details →</Link>
                             </Button>
                         </div>

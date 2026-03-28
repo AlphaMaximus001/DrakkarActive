@@ -37,7 +37,7 @@ export function FAQSection() {
         <section className="py-20 bg-white">
             <div className="container mx-auto px-4 max-w-2xl">
                 <div className="text-center mb-10">
-                    <p className="text-[#e8596a] font-semibold tracking-widest uppercase text-sm mb-3">Got Questions?</p>
+                    <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-3">Got Questions?</p>
                     <h2 className="text-3xl md:text-4xl font-heading font-black text-secondary">
                         Frequently Asked Questions
                     </h2>
